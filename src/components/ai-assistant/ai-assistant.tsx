@@ -5,7 +5,7 @@ import { Sidebar } from "./sidebar";
 import { Header } from "./header";
 import { WelcomeScreen } from "./welcome-screen";
 import { ChatMessages } from "./chat-messages";
-import { ChatInput } from "./chat-input";
+import { ChatInput, type Attachment } from "./chat-input";
 import { Footer } from "./footer";
 import { useChatStore } from "@/lib/chat-store";
 import { useToast } from "@/hooks/use-toast";
@@ -196,13 +196,37 @@ export function AIAssistant() {
   );
 
   const handleSend = useCallback(
-    (text: string) => {
+    (text: string, attachments: Attachment[] = []) => {
       let convId = activeId;
       if (!convId) {
         convId = newConversation();
       }
-      addMessage(convId, { role: "user", content: text });
-      runChat(convId, text);
+      // Compose display content — include attachment names so the AI and the
+      // chat history both know what the user shared.
+      let content = text;
+      if (attachments.length > 0) {
+        const imgs = attachments.filter((a) => a.kind === "image");
+        const files = attachments.filter((a) => a.kind === "file");
+        const parts: string[] = [];
+        if (imgs.length) {
+          parts.push(
+            `[Attached image${imgs.length > 1 ? "s" : ""}: ${imgs
+              .map((i) => i.name)
+              .join(", ")}]`
+          );
+        }
+        if (files.length) {
+          parts.push(
+            `[Attached file${files.length > 1 ? "s" : ""}: ${files
+              .map((f) => `${f.name} (${f.type})`)
+              .join(", ")}]`
+          );
+        }
+        content = (content ? content + "\n\n" : "") + parts.join("\n");
+      }
+      if (!content.trim()) return;
+      addMessage(convId, { role: "user", content });
+      runChat(convId, content);
     },
     [activeId, addMessage, newConversation, runChat]
   );
@@ -211,27 +235,26 @@ export function AIAssistant() {
     abortRef.current?.abort();
   }, []);
 
+  const handleNewChat = useCallback(() => {
+    if (isGenerating) {
+      abortRef.current?.abort();
+    }
+    newConversation();
+  }, [isGenerating, newConversation]);
+
   const handleRegenerate = useCallback(() => {
     if (!active || isGenerating) return;
-    // remove last assistant message and re-run from last user message
-    const msgs = [...active.messages];
-    while (msgs.length && msgs[msgs.length - 1].role !== "user") {
-      msgs.pop();
-    }
-    const lastUser = msgs[msgs.length - 1];
-    if (!lastUser) return;
-    // remove the trailing assistant messages in store
-    const toRemove = active.messages.length - msgs.length;
-    for (let i = 0; i < toRemove; i++) {
-      const last = useChatStore.getState().conversations.find(
-        (c) => c.id === active.id
-      )?.messages.slice(-1)[0];
-      if (last) {
-        // emulate deletion by clearing; simpler: just re-run and let it append.
+    // Find the last user message and re-run the assistant reply.
+    const msgs = active.messages;
+    let lastUserContent = "";
+    for (let i = msgs.length - 1; i >= 0; i--) {
+      if (msgs[i].role === "user") {
+        lastUserContent = msgs[i].content;
+        break;
       }
     }
-    // Simpler approach: directly call runChat; it appends a new assistant msg.
-    runChat(active.id, lastUser.content);
+    if (!lastUserContent) return;
+    runChat(active.id, lastUserContent);
   }, [active, isGenerating, runChat]);
 
   const showWelcome = !active || active.messages.length === 0;
@@ -245,10 +268,11 @@ export function AIAssistant() {
           <main className="flex-1 flex flex-col min-h-0">
             {showWelcome ? (
               <>
-                <WelcomeScreen onPickPrompt={handleSend} />
+                <WelcomeScreen onPickPrompt={(p) => handleSend(p)} />
                 <ChatInput
                   onSend={handleSend}
                   onStop={handleStop}
+                  onNewChat={handleNewChat}
                   isGenerating={isGenerating}
                 />
               </>
@@ -262,6 +286,7 @@ export function AIAssistant() {
                 <ChatInput
                   onSend={handleSend}
                   onStop={handleStop}
+                  onNewChat={handleNewChat}
                   isGenerating={isGenerating}
                   compact
                 />

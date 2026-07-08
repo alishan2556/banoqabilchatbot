@@ -8,6 +8,14 @@ import {
   Settings,
   Menu,
   Lightbulb,
+  Trash2,
+  Info,
+  LogOut,
+  ChevronDown,
+  GraduationCap,
+  CalendarClock,
+  Award,
+  UserRound,
 } from "lucide-react";
 import { useChatStore } from "@/lib/chat-store";
 import { useToast } from "@/hooks/use-toast";
@@ -19,15 +27,54 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const NOTIFICATIONS = [
+  {
+    id: "n1",
+    icon: GraduationCap,
+    title: "BanoQabil 5.0 registrations are open",
+    body: "Advanced AI-driven courses now available. Register before seats fill up.",
+    time: "2h ago",
+    tone: "primary" as const,
+  },
+  {
+    id: "n2",
+    icon: CalendarClock,
+    title: "Aptitude test this Saturday",
+    body: "Your Bano Qabil aptitude test is scheduled. Check your email for the admit card.",
+    time: "1d ago",
+    tone: "blue" as const,
+  },
+  {
+    id: "n3",
+    icon: Award,
+    title: "Alibaba Cloud MoU signed",
+    body: "New AI & Cloud training centres coming to Pakistan under Bano Qabil.",
+    time: "3d ago",
+    tone: "emerald" as const,
+  },
+];
 
 export function Header() {
   const newConversation = useChatStore((s) => s.newConversation);
   const setSidebarOpen = useChatStore((s) => s.setSidebarOpen);
   const sidebarOpen = useChatStore((s) => s.sidebarOpen);
+  const conversations = useChatStore((s) => s.conversations);
+  const clearAll = useChatStore((s) => s.clearAll);
   const activeConversation = useChatStore((s) => s.activeConversation());
+  const setSidebarSearch = useChatStore((s) => s.setSearchQuery);
   const { toast } = useToast();
 
   const [query, setQuery] = useState("");
+  const [notifRead, setNotifRead] = useState<Record<string, boolean>>({});
 
   const handleShare = async () => {
     const text = activeConversation
@@ -46,18 +93,41 @@ export function Header() {
         });
       }
     } catch {
-      toast({ title: "Share cancelled", variant: "destructive" });
+      /* user cancelled share */
     }
   };
 
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!query.trim()) return;
+    setSidebarSearch(query);
+    // open sidebar on desktop so the filtered list is visible
+    if (!sidebarOpen) useChatStore.getState().setSidebarOpen(true);
+    if (query.trim()) {
+      const matches = conversations.filter((c) =>
+        (c.title + " " + c.messages.map((m) => m.content).join(" "))
+          .toLowerCase()
+          .includes(query.toLowerCase())
+      ).length;
+      toast({
+        title: matches > 0 ? `${matches} match(es) found` : "No matches",
+        description:
+          matches > 0
+            ? "Results are highlighted in the sidebar."
+            : "Try a different keyword, or ask Bano Qabil AI below.",
+      });
+    }
+  };
+
+  const handleClearAll = () => {
+    clearAll();
+    newConversation();
     toast({
-      title: "Search",
-      description: `Searching chats for "${query}"… (use the sidebar search for full history)`,
+      title: "All chats cleared",
+      description: "Your conversation history has been removed from this device.",
     });
   };
+
+  const unreadCount = NOTIFICATIONS.filter((n) => !notifRead[n.id]).length;
 
   return (
     <header className="flex items-center gap-3 h-16 px-4 md:px-6 border-b border-border bg-card/60 backdrop-blur-xl">
@@ -79,13 +149,16 @@ export function Header() {
       </div>
 
       {/* Desktop search */}
-      <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md">
+      <form onSubmit={handleSearchSubmit} className="hidden md:flex flex-1 max-w-md">
         <div className="relative w-full group">
           <Lightbulb className="absolute left-3 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-primary/70 pointer-events-none" />
           <input
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search or ask Bano Qabil AI…"
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSidebarSearch(e.target.value);
+            }}
+            placeholder="Search chats or ask Bano Qabil AI…"
             className="w-full h-10 pl-10 pr-4 rounded-xl bg-secondary/70 text-sm text-foreground placeholder:text-muted-foreground outline-none border border-transparent focus:border-primary/40 focus:bg-card transition-all"
           />
         </div>
@@ -125,63 +198,205 @@ export function Header() {
           </Tooltip>
         </TooltipProvider>
 
-        <div className="hidden sm:flex items-center gap-1 ml-1">
-          <IconButton label="Notifications">
-            <Bell className="w-[18px] h-[18px]" />
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" />
-          </IconButton>
-          <IconButton label="Settings">
-            <Settings className="w-[18px] h-[18px]" />
-          </IconButton>
-        </div>
+        {/* Notifications */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              aria-label="Notifications"
+              className="relative grid place-items-center w-9 h-9 rounded-lg text-foreground hover:bg-secondary transition-colors"
+            >
+              <Bell className="w-[18px] h-[18px]" />
+              {unreadCount > 0 && (
+                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold grid place-items-center">
+                  {unreadCount}
+                </span>
+              )}
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-80 p-0">
+            <div className="flex items-center justify-between px-4 py-3 border-b">
+              <p className="text-sm font-semibold">Notifications</p>
+              <button
+                onClick={() =>
+                  setNotifRead(Object.fromEntries(NOTIFICATIONS.map((n) => [n.id, true])))
+                }
+                className="text-[11px] text-primary hover:underline"
+              >
+                Mark all read
+              </button>
+            </div>
+            <div className="max-h-80 overflow-y-auto bq-scroll">
+              {NOTIFICATIONS.map((n) => {
+                const read = notifRead[n.id];
+                const Icon = n.icon;
+                return (
+                  <button
+                    key={n.id}
+                    onClick={() => setNotifRead((p) => ({ ...p, [n.id]: true }))}
+                    className={cn(
+                      "w-full flex gap-3 px-4 py-3 text-left hover:bg-secondary/60 transition-colors border-b last:border-0",
+                      !read && "bg-primary/[0.04]"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "grid place-items-center w-9 h-9 rounded-lg shrink-0",
+                        n.tone === "primary" && "bg-primary/10 text-primary",
+                        n.tone === "blue" && "bg-sky-500/10 text-sky-600",
+                        n.tone === "emerald" && "bg-emerald-500/10 text-emerald-600"
+                      )}
+                    >
+                      <Icon className="w-[18px] h-[18px]" />
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="flex items-center gap-1.5">
+                        <span className="text-sm font-medium text-foreground truncate">
+                          {n.title}
+                        </span>
+                        {!read && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                        )}
+                      </span>
+                      <span className="block text-xs text-muted-foreground line-clamp-2 mt-0.5">
+                        {n.body}
+                      </span>
+                      <span className="block text-[10px] text-muted-foreground/70 mt-1">
+                        {n.time}
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        {/* Settings */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              aria-label="Settings"
+              className="grid place-items-center w-9 h-9 rounded-lg text-foreground hover:bg-secondary transition-colors"
+            >
+              <Settings className="w-[18px] h-[18px]" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-60">
+            <DropdownMenuLabel className="text-xs text-muted-foreground">
+              Settings
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={() =>
+                toast({
+                  title: "About Bano Qabil AI",
+                  description:
+                    "Free AI assistant for Alkhidmat Bano Qabil — courses, admissions & tech careers.",
+                })
+              }
+            >
+              <Info className="w-4 h-4 mr-2" />
+              About
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                toast({
+                  title: "Help",
+                  description:
+                    "Pick a suggested prompt or type your question. Press Enter to send.",
+                })
+              }
+            >
+              <Lightbulb className="w-4 h-4 mr-2" />
+              How to use
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={handleClearAll}
+              className="text-destructive focus:text-destructive"
+            >
+              <Trash2 className="w-4 h-4 mr-2" />
+              Clear all chats
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
 
         <div className="w-px h-6 bg-border mx-1 hidden sm:block" />
 
-        {/* User profile */}
-        <button className="flex items-center gap-2.5 h-10 pl-1 pr-2 rounded-full hover:bg-secondary transition-colors">
-          <div className="relative">
-            <div
-              className="w-9 h-9 rounded-full grid place-items-center text-white text-sm font-semibold shadow-sm"
-              style={{
-                background: "linear-gradient(135deg, #8B5CF6, #A855F7)",
-              }}
-            >
-              JA
+        {/* User profile dropdown */}
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button className="flex items-center gap-2.5 h-10 pl-1 pr-2 rounded-full hover:bg-secondary transition-colors">
+              <div className="relative">
+                <div
+                  className="w-9 h-9 rounded-full grid place-items-center text-white text-sm font-semibold shadow-sm"
+                  style={{
+                    background: "linear-gradient(135deg, #8B5CF6, #A855F7)",
+                  }}
+                >
+                  JA
+                </div>
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-card" />
+              </div>
+              <div className="hidden lg:block text-left leading-tight">
+                <p className="text-sm font-semibold text-foreground">John Abraham</p>
+                <p className="text-[11px] text-muted-foreground">BQ Student</p>
+              </div>
+              <ChevronDown className="hidden lg:block w-4 h-4 text-muted-foreground" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64">
+            <div className="px-3 py-3 flex items-center gap-3">
+              <div
+                className="w-10 h-10 rounded-full grid place-items-center text-white text-sm font-semibold"
+                style={{ background: "linear-gradient(135deg, #8B5CF6, #A855F7)" }}
+              >
+                JA
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold truncate">John Abraham</p>
+                <p className="text-xs text-muted-foreground truncate">
+                  john.abraham@email.com
+                </p>
+              </div>
             </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-card" />
-          </div>
-          <div className="hidden lg:block text-left leading-tight">
-            <p className="text-sm font-semibold text-foreground">John Abraham</p>
-            <p className="text-[11px] text-muted-foreground">BQ Student</p>
-          </div>
-        </button>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              onClick={() =>
+                toast({
+                  title: "Profile",
+                  description: "Student profile editing is coming soon.",
+                })
+              }
+            >
+              <UserRound className="w-4 h-4 mr-2" />
+              My profile
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                toast({
+                  title: "Enrolled courses",
+                  description: "You can track your Bano Qabil courses here soon.",
+                })
+              }
+            >
+              <GraduationCap className="w-4 h-4 mr-2" />
+              My courses
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                toast({
+                  title: "Signed out (demo)",
+                  description: "This is a demo account — no real session to end.",
+                })
+              }
+            >
+              <LogOut className="w-4 h-4 mr-2" />
+              Sign out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
-  );
-}
-
-function IconButton({
-  children,
-  label,
-}: {
-  children: React.ReactNode;
-  label: string;
-}) {
-  return (
-    <TooltipProvider delayDuration={150}>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            aria-label={label}
-            className={cn(
-              "relative grid place-items-center w-9 h-9 rounded-lg text-foreground hover:bg-secondary transition-colors"
-            )}
-          >
-            {children}
-          </button>
-        </TooltipTrigger>
-        <TooltipContent side="bottom">{label}</TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
   );
 }

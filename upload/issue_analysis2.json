@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The UI elements from left to right are:  \n1. **Plus sign inside circle** (circular button with a plus sign in the center)  \n2. **Pencil** (stylized pencil icon)  \n3. **Copy icon** (two overlapping rectangles, representing a copy action)  \n4. **Download icon** (arrow pointing downward, representing a download action)  \n\nThese are **buttons in a row**. The background is **white**. This is a **bottom toolbar** (positioned at the bottom of the screen, as indicated by the vertical alignment and typical bottom toolbar layout).  \n\nCount: 4 elements. Order: Plus sign → Pencil → Copy icon → Download icon.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783531713,
+  "id": "202607090128308301d647ab8f43e6",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607090128308301d647ab8f43e6",
+  "usage": {
+    "completion_tokens": 147,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 166,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 313
+  }
+}

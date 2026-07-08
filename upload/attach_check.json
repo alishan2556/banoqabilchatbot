@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) No image attachment chip. 2) Input box is intact. 3) No issues.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783532113,
+  "id": "20260709013510d6f1cde293f440ff",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709013510d6f1cde293f440ff",
+  "usage": {
+    "completion_tokens": 24,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1036,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 1060
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, header has search, New Chat, Share, bell, gear, user avatar.  \n2) Yes, center shows \"What can I help with?\" with AI orb and prompt cards.  \n3) No, input box not visible (likely hidden on initial state).  \n4) Yes, left sidebar with chat history.  \n5) Yes, footer with links.  \n6) No visual problems; input box is absent (expected for empty state).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783532227,
+  "id": "202607090137043dc664263b834352",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607090137043dc664263b834352",
+  "usage": {
+    "completion_tokens": 97,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1783,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 1880
+  }
+}
