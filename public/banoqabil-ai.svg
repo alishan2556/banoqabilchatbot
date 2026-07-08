@@ -1,0 +1,21 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bqGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="0.55" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="bqGrad2" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bqGrad)"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="white" fill-opacity="0.06"/>
+  <!-- speech bubble / AI orb -->
+  <path d="M32 14c-9.94 0-18 7.4-18 16.5 0 4.8 2.18 9.13 5.66 12.18.5.43.78 1.07.7 1.72l-.74 4.7c-.13.85.74 1.49 1.5 1.1l5.3-2.66c.5-.25 1.07-.3 1.6-.15 2.83.86 5.85 1.31 8.98 1.21 9.6-.3 17.3-7.6 17.6-16.9C55.5 22.1 46.9 14 32 14z" fill="url(#bqGrad2)"/>
+  <!-- BQ monogram spark -->
+  <circle cx="26" cy="30.5" r="3.2" fill="#6366F1"/>
+  <circle cx="32" cy="30.5" r="3.2" fill="#8B5CF6"/>
+  <circle cx="38" cy="30.5" r="3.2" fill="#A855F7"/>
+</svg>

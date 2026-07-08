@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, the main chat area is fully visible and centered.  \n2) Yes, there is a thin icon sidebar on the left (the purple \"+\" button).  \n3) No layout issues detected.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783531174,
+  "id": "20260709011932f4533009fa3c42c3",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709011932f4533009fa3c42c3",
+  "usage": {
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1691,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 1736
+  }
+}

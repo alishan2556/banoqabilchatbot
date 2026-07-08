@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Exact text content visible: \"Search\" (top-left input field placeholder), \"AI Assistant\" (top-left), \"What can I help with?\" (center), \"Ask anything AI assistant\" (input field placeholder), \"New Chat\" (top-right button), \"Share\" (top-right button), \"John Abraham\" (top-right avatar label).  \n2) Layout positions: \"Search\" (top-left), \"AI Assistant\" (top-left, below \"Search\"), \"What can I help with?\" (center, above input field), \"Ask anything AI assistant\" (center, inside input field), \"New Chat\" (top-right, left of \"Share\"), \"Share\" (top-right, right of \"New Chat\"), \"John Abraham\" (top-right, above avatar).  \n3) The avatar/character: A circular avatar with a blue background and a white icon (resembling a user profile or generic avatar).  \n4) Input field placeholder text exactly: \"Ask anything AI assistant\".  \n5) All icons visible and their positions:  \n   - Top-right: Three icons (likely settings, notifications, profile) in a row, left of the avatar.  \n   - Input field left: A purple icon (resembling a chat bubble or AI symbol).  \n   - Input field bottom: Three icons (plus sign, chat bubble, attachment) in a row, left of the send button.  \n   - Input field bottom right: A purple circular send button with a white paper plane icon.  \n6) Color of the main accent: Purple (used for the send button, input field left icon, and \"New Chat\"/\"Share\" button borders).  \n7) Background color: Light purple (lavender).  \n8) Any sidebar elements: None visible.  \n9) Is there a chat history visible? No, only a prompt (\"What can I help with?\") and an empty input field.  \n10) Any suggested prompt buttons visible? No, only the input field and send button.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783530386,
+  "id": "202607090106103448eb7eed9f47bf",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607090106103448eb7eed9f47bf",
+  "usage": {
+    "completion_tokens": 415,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 323,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 738
+  }
+}

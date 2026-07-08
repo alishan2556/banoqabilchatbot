@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, a user message (\"What free IT and AI courses does Bano Qabil offer...\") and an AI response are visible.  \n2) Yes, the AI response contains helpful content about Bano Qabil courses, formatted with markdown (headings, bullets).  \n3) Yes, action buttons (copy, regenerate, etc.) are under the AI message.  \n4) No rendering issues or errors are visible.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783531110,
+  "id": "2026070901182575f676807958479d",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026070901182575f676807958479d",
+  "usage": {
+    "completion_tokens": 90,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 3724,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 3814
+  }
+}
