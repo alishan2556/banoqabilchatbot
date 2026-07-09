@@ -75,6 +75,7 @@ function fileToCompressedAvatar(file: File): Promise<string> {
 export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
   const user = useAuthStore((s) => s.user);
   const setUser = useAuthStore((s) => s.setUser);
+  const updateLocalPhoto = useAuthStore((s) => s.updateLocalPhoto);
   const { toast } = useToast();
 
   const [displayName, setDisplayName] = useState(user?.displayName || "");
@@ -159,27 +160,36 @@ export function ProfileModal({ open, onOpenChange }: ProfileModalProps) {
     if (!fbUser) return;
     setSavingProfile(true);
     try {
-      const updates: { displayName?: string | null; photoURL?: string | null } = {};
-      if (displayName.trim() && displayName.trim() !== fbUser.displayName) {
-        updates.displayName = displayName.trim();
-      }
-      if (pendingPhoto !== null) {
-        updates.photoURL = pendingPhoto || null;
-      }
-      if (Object.keys(updates).length === 0) {
+      const nameChanged =
+        displayName.trim() && displayName.trim() !== fbUser.displayName;
+      const photoChanged = pendingPhoto !== null;
+
+      if (!nameChanged && !photoChanged) {
         toast({ title: "No changes to save" });
         setSavingProfile(false);
         return;
       }
-      await updateProfile(fbUser, updates);
-      // refresh store
-      const newName =
-        updates.displayName !== undefined ? updates.displayName : user!.displayName;
-      const newPhoto =
-        updates.photoURL !== undefined ? updates.photoURL : user!.photoURL;
+
+      // Only send displayName to Firebase - photoURL has a length limit and
+      // can't hold base64 data URLs. Photos are stored locally instead.
+      if (nameChanged) {
+        await updateProfile(fbUser, { displayName: displayName.trim() });
+      }
+
+      // Determine the new photo: if photo changed, use the pending one;
+      // otherwise keep the existing photoURL.
+      const newPhoto = photoChanged ? pendingPhoto || null : user!.photoURL;
+
+      // Store the photo locally (localStorage) if it changed.
+      if (photoChanged) {
+        updateLocalPhoto(pendingPhoto || null);
+      }
+
+      // Refresh the auth store with the new name + photo in one go.
+      const newName = nameChanged ? displayName.trim() : user!.displayName || "";
       setUser({
         ...user!,
-        displayName: newName ?? user!.displayName,
+        displayName: newName || user!.displayName,
         photoURL: newPhoto,
         initials:
           (newName || "")

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Error message text: \"Firebase: Photo URL too long (auth/invalid-profile-attribute).\"  \n2) Yes, error code: \"auth/invalid-profile-attribute\"  \n3) Title of the error toast/notification: \"Could not save profile\"  \n4) Action being attempted: \"Save profile\"",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783564163,
+  "id": "202607091029181fee76c9a2854e79",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607091029181fee76c9a2854e79",
+  "usage": {
+    "completion_tokens": 67,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 855,
+    "prompt_tokens_details": {
+      "cached_tokens": 8
+    },
+    "total_tokens": 922
+  }
+}
