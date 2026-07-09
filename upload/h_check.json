@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, conversational (mentor-like tone).  \n2) Yes, uses Roman Urdu naturally (e.g., \"Bilkul bhai,\" \"bohat achi baat hai\").  \n3) Yes, text is properly spaced.  \n4) Yes, emoticons like 😊 and 😊 are visible.  \n5) Yes, provides real Bano Qabil course info (duration, curriculum, admission process, locations).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783563245,
+  "id": "20260709101401f24d710bc155461d",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709101401f24d710bc155461d",
+  "usage": {
+    "completion_tokens": 92,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2780,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 2872
+  }
+}

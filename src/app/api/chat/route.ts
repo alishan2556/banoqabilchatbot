@@ -1,5 +1,4 @@
 import { NextRequest } from "next/server";
-import ZAI from "z-ai-web-dev-sdk";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,14 +8,9 @@ interface IncomingMessage {
   content: string;
 }
 
-let zaiPromise: Promise<unknown> | null = null;
-async function getZAI() {
-  if (!zaiPromise) {
-    // @ts-expect-error - SDK default export shape
-    zaiPromise = ZAI.create();
-  }
-  return zaiPromise;
-}
+const API_KEY = process.env.ZAI_API_KEY || "";
+const BASE_URL = process.env.ZAI_BASE_URL || "https://api.deepseek.com";
+const MODEL = process.env.ZAI_MODEL || "deepseek-chat";
 
 function sseEncode(payload: unknown): string {
   return `data: ${JSON.stringify(payload)}\n\n`;
@@ -33,10 +27,17 @@ export async function POST(req: NextRequest) {
     });
   }
 
+  if (!API_KEY) {
+    return new Response(
+      JSON.stringify({ error: "ZAI_API_KEY is not configured in .env" }),
+      { status: 500, headers: { "Content-Type": "application/json" } }
+    );
+  }
+
   const userMessages = Array.isArray(body.messages) ? body.messages : [];
   const systemPrompt =
     body.system ||
-    "You are Bano Qabil AI, a helpful assistant for Alkhidmat Bano Qabil — Pakistan's free IT & AI training program.";
+    "You are Bano Qabil AI, a helpful assistant for Alkhidmat Bano Qabil.";
 
   // Compose messages: system first, then the conversation history.
   // Cap history to last 20 messages to stay within token limits.
@@ -54,28 +55,33 @@ export async function POST(req: NextRequest) {
     async start(controller) {
       const send = (obj: unknown) =>
         controller.enqueue(encoder.encode(sseEncode(obj)));
+
       try {
-        // @ts-expect-error - SDK instance type
-        const zai = await getZAI();
-        // @ts-expect-error - SDK call signature
-        const upstream: ReadableStream<Uint8Array> | undefined =
-          await zai.chat.completions.create({
+        const res = await fetch(`${BASE_URL}/chat/completions`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: MODEL,
             messages,
             stream: true,
-            thinking: { type: "disabled" },
-          });
+            temperature: 0.8,
+            top_p: 0.9,
+          }),
+        });
 
-        if (!upstream) {
-          send({
-            content:
-              "I'm here to help with Bano Qabil's free IT & AI courses. What would you like to know?",
-          });
-          controller.enqueue(encoder.encode("data: [DONE]\n\n"));
-          controller.close();
-          return;
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(`API ${res.status}: ${errText.slice(0, 300)}`);
         }
 
-        const reader = upstream.getReader();
+        if (!res.body) {
+          throw new Error("No response body from API");
+        }
+
+        const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
 
@@ -104,7 +110,7 @@ export async function POST(req: NextRequest) {
               if (delta) send({ content: delta });
             } catch {
               // Plain text fallback
-              send({ content: data });
+              if (data) send({ content: data });
             }
           }
         }
@@ -114,7 +120,7 @@ export async function POST(req: NextRequest) {
       } catch (err) {
         const message = err instanceof Error ? err.message : "Unknown error";
         send({
-          content: `⚠️ Sorry, I couldn't reach the AI service just now (${message}). Please try again.`,
+          content: `Sorry, I couldn't connect right now (${message}). Please try again in a moment.`,
         });
         controller.enqueue(encoder.encode("data: [DONE]\n\n"));
         controller.close();

@@ -116,23 +116,23 @@ export function AIAssistant() {
             try {
               const parsed = JSON.parse(data);
               const delta = parsed.content ?? parsed.delta ?? "";
+              // Append raw chunk WITHOUT per-chunk sanitization —
+              // sanitizing per-chunk would strip space-only chunks and
+              // merge words. We sanitize the full message at the end.
               if (delta) {
-                // Sanitize each chunk to strip emoticons/kaomoji live
-                const clean = sanitizeResponse(delta);
-                if (clean) appendToMessage(conversationId, assistantId, clean);
+                appendToMessage(conversationId, assistantId, delta);
               }
             } catch {
               // If not JSON, treat as plain text delta
               if (data) {
-                const clean = sanitizeResponse(data);
-                if (clean) appendToMessage(conversationId, assistantId, clean);
+                appendToMessage(conversationId, assistantId, data);
               }
             }
           }
         }
 
-        // Final sanitization pass on the complete message to catch any
-        // emoticons that spanned chunk boundaries, and show a fallback if empty.
+        // Final sanitization pass on the complete message to strip
+        // emoticons/kaomoji and clean up whitespace.
         const finalConv = useChatStore
           .getState()
           .conversations.find((c) => c.id === conversationId);
