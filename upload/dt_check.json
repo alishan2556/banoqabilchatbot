@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, there is a rendered flowchart diagram with colored boxes. 2) Yes, there is a toolbar above the diagram with 'Diagram' label and download/open buttons. 3) Yes, PNG and SVG download buttons are visible. 4) Yes, there is an 'Open' button.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783574146,
+  "id": "20260709131540a0294e1fe1344bd5",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709131540a0294e1fe1344bd5",
+  "usage": {
+    "completion_tokens": 66,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 5973,
+    "prompt_tokens_details": {
+      "cached_tokens": 8
+    },
+    "total_tokens": 6039
+  }
+}

@@ -257,7 +257,12 @@ function MessageBubbleBase({
                       children?: ReactNode;
                       [key: string]: unknown;
                     }) {
-                      const text = String(children ?? "");
+                      // Properly extract text from children (which may be an
+                      // array of strings/elements). Using join("") handles
+                      // arrays correctly, avoiding comma-separated output.
+                      const text = Array.isArray(children)
+                        ? children.map((c) => (typeof c === "string" ? c : String(c ?? ""))).join("")
+                        : String(children ?? "");
                       const lang = /language-(\w+)/.exec(className || "")?.[1];
                       // Mermaid code blocks -> render as diagrams
                       if (lang === "mermaid") {
