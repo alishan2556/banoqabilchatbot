@@ -15,30 +15,45 @@ const BANOQABIL_CONTEXT = BANOQABIL_KNOWLEDGE_BASE;
 
 /**
  * Strip text-based emoticons / kaomoji / ASCII faces from AI output.
- * Examples removed: ":)", ":(", ";)", ":-)", ";-)", "; - ;", "(^_^)",
+ * Examples removed: ":)", ":(", ";)", ":-)", "; - ;", "(^_^)",
  * "(o_o)", "T_T", ">_<", "xD", ":P", ":D", ":O", etc.
  * Standard unicode emojis (🎓 ✨ 🚀) are preserved.
+ *
+ * IMPORTANT: Content inside fenced code blocks (``` ... ```) is NEVER
+ * sanitized, so code snippets and Mermaid diagrams are preserved intact.
  */
 function sanitizeResponse(text: string): string {
-  return text
-    // Remove em-dash (—) and en-dash (–) symbols entirely, replace with hyphen
-    .replace(/—/g, "-")
-    .replace(/–/g, "-")
-    // Western text emoticons: :-), :), :(, :-(, ;), ;-), :P, :p, :D, :O, :o, :/, :\, :|, =), =D, xD, XD, :>, :<
-    .replace(/[:;=8xX>][\-']?[\)DdPpOo\/\\|3Ss><]/g, "")
-    .replace(/[\)DdPpOo\/\\|3Ss><][\-']?[:;=8xX<]/g, "")
-    // Kaomoji-style faces with dashes between semicolons/parentheses
-    .replace(/[;:][\s-]*[;:]/g, "")
-    // Japanese-style kaomoji: (^_^), (o_o), (-_-), (T_T), (>_<), (O_O), (*_*), (._.), etc.
-    .replace(/\([\s]*[\^_\-\.oO\*><][\s]*[_\-\.][\s]*[\^_\-\.oO\*><][\s]*[\);]*\)/g, "")
-    .replace(/[\^_\-\.oO\*><]{3,}/g, "")
-    // Trailing/leading leftover semicolons, colons that look like emoticon remnants
-    .replace(/\b;\s*(?=[\s.,!?]|$)/g, "")
-    // Clean up double spaces or orphaned punctuation left behind
-    .replace(/[ \t]{2,}/g, " ")
-    .replace(/\s+([.,!?])/g, "$1")
-    .replace(/-\s*-\s*-/g, "-")
-    .trim();
+  // Ensure code fences always have a newline before them so markdown
+  // parsers recognize them as code blocks (not inline text).
+  let normalized = text.replace(/([^\n])(```)/g, "$1\n$2");
+
+  // Split by fenced code blocks - only sanitize outside code blocks.
+  const parts = normalized.split(/(```[\s\S]*?```)/g);
+  const sanitized = parts
+    .map((part) => {
+      // If this part is a code block, return it unchanged.
+      if (part.startsWith("```") && part.endsWith("```")) {
+        return part;
+      }
+      // Otherwise, sanitize emoticons from the prose text.
+      return part
+        .replace(/—/g, "-")
+        .replace(/–/g, "-")
+        .replace(/[:;=8xX>][\-']?[\)DdPpOo\/\\|3Ss><]/g, "")
+        .replace(/[\)DdPpOo\/\\|3Ss><][\-']?[:;=8xX<]/g, "")
+        .replace(/[;:][\s-]*[;:]/g, "")
+        .replace(
+          /\([\s]*[\^_\-\.oO\*><][\s]*[_\-\.][\s]*[\^_\-\.oO\*><][\s]*[\);]*\)/g,
+          ""
+        )
+        .replace(/[\^_\-\.oO\*><]{3,}/g, "")
+        .replace(/\b;\s*(?=[\s.,!?]|$)/g, "")
+        .replace(/[ \t]{2,}/g, " ")
+        .replace(/\s+([.,!?])/g, "$1")
+        .trim();
+    })
+    .join("");
+  return sanitized;
 }
 
 export function AIAssistant() {

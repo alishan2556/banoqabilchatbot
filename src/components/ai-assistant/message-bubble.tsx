@@ -1,9 +1,10 @@
 "use client";
 
-import { memo, useState } from "react";
+import { memo, useState, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { Copy, Check, RefreshCw, ThumbsUp, ThumbsDown, User } from "lucide-react";
 import { Logo } from "./logo";
+import { MermaidDiagram } from "./mermaid-diagram";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { ChatMessage } from "@/lib/chat-types";
@@ -88,7 +89,55 @@ function MessageBubbleBase({
               <p className="whitespace-pre-wrap break-words">{message.content}</p>
             ) : message.content ? (
               <div className="bq-markdown">
-                <ReactMarkdown>{message.content}</ReactMarkdown>
+                <ReactMarkdown
+                  components={{
+                    code({ className, children, ...props }: {
+                      className?: string;
+                      children?: ReactNode;
+                      [key: string]: unknown;
+                    }) {
+                      const text = String(children ?? "");
+                      const lang = /language-(\w+)/.exec(className || "")?.[1];
+                      // Mermaid code blocks -> render as diagrams
+                      if (lang === "mermaid") {
+                        return <MermaidDiagram chart={text} />;
+                      }
+                      // Inline code (no language class) -> simple styled span
+                      if (!className) {
+                        return (
+                          <code className="px-1 py-0.5 rounded bg-muted text-[0.86em] font-mono" {...props}>
+                            {children}
+                          </code>
+                        );
+                      }
+                      // Block code with language -> styled pre block
+                      return (
+                        <code className={className} {...props}>
+                          {children}
+                        </code>
+                      );
+                    },
+                    pre({ children }) {
+                      // If the pre contains a MermaidDiagram, render it directly
+                      // without the pre wrapper (the diagram handles its own container).
+                      const child = Array.isArray(children) ? children[0] : children;
+                      if (
+                        child &&
+                        typeof child === "object" &&
+                        "props" in child &&
+                        child.props &&
+                        typeof child.props === "object" &&
+                        "className" in child.props &&
+                        /language-mermaid/.test(String((child.props as { className?: string }).className || ""))
+                      ) {
+                        return <>{children}</>;
+                      }
+                      return <pre>{children}</pre>;
+                    },
+                  }}
+                >
+                  {message.content}
+                </ReactMarkdown>
               </div>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-muted-foreground">
