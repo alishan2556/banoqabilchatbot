@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, the AI lists real programming courses (e.g., Python Programming, MERN Stack Development). 2) Yes, it mentions an instructor name (Muzammil Bilwani). 3) No, no text emoticons are visible. 4) The data is detailed but not verifiable as real (AI disclaimer notes potential mistakes).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783561510,
+  "id": "20260709094502711725fb76a843a0",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709094502711725fb76a843a0",
+  "usage": {
+    "completion_tokens": 74,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2153,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 2227
+  }
+}

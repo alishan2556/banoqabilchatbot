@@ -9,63 +9,33 @@ import { ChatInput, type Attachment } from "./chat-input";
 import { Footer } from "./footer";
 import { useChatStore } from "@/lib/chat-store";
 import { useToast } from "@/hooks/use-toast";
+import { BANOQABIL_KNOWLEDGE_BASE } from "@/lib/banoqabil-knowledge";
 
-const BANOQABIL_CONTEXT = `You are Bano Qabil AI, the official AI assistant for Alkhidmat Bano Qabil — Pakistan's largest free IT & AI training program for youth.
+const BANOQABIL_CONTEXT = BANOQABIL_KNOWLEDGE_BASE;
 
-ABOUT BANO QABIL (use this as your knowledge base):
-- An initiative of Alkhidmat Foundation Pakistan providing FREE advanced IT and AI courses to Pakistani youth.
-- Over 1.5 million registered students, 175+ campuses across 65 districts in Pakistan, 100,000+ graduates.
-- BanoQabil 5.0 is the latest batch with AI-powered, advanced courses.
-- Urdu tagline: "اپنی دنیا آپ پیدا کر" (Create your own world).
-
-COURSES OFFERED (4 months each):
-- Web Development (HTML, CSS, JavaScript)
-- Artificial Intelligence (AI & essential tools, AI for design & content creation)
-- Graphic Designing (Illustrator, Photoshop, Canva)
-- Digital Marketing (marketing & freelancing with leading platforms)
-- E-Commerce Development (Shopify, WooCommerce)
-- Amazon Virtual Assistant (VA)
-- Cyber Security Fundamentals
-- Computer & Information Technology (MS Office, internet usage)
-- 24+ high-tech courses total
-
-ADMISSION ROADMAP (8 steps):
-1. Registration (online portal or designated centers)
-2. Aptitude Test (basic English, logical reasoning, math, course-related)
-3. Interview (assess interest, motivation, commitment)
-4. Security Deposit
-5. Campus Selection
-6. Class Commencement
-7. Examination
-8. Certification
-
-CAMPUS PRESENCE:
-- Khyber Pakhtunkhwa, Punjab, Sindh, Islamabad (ICT), Balochistan, Azad Kashmir, Gilgit-Baltistan
-- Major cities: Karachi, Lahore, Islamabad, Peshawar, Quetta, Sargodha, Muzaffargarh, Kohat, Gujranwala, Attock and more
-- Islamabad office: Flat No.4, 1st Floor, Khyber Plaza, Fazal-e-Haq Road, Blue Area, Islamabad. Phone: +92 330 7805536
-
-SERVICES:
-- Advanced IT Training (industry-aligned curriculum)
-- Strategic Incubation Centres (hands-on project execution, portfolio building)
-- Dedicated Job Portal (job openings, freelance opportunities, career coaching)
-- Startup seed funding for young entrepreneurs
-- Career Enablement Services
-
-OFFICIAL PORTALS:
-- https://banoqabil.org (national, free IT courses program)
-- https://banoqabil.pk (Karachi/Alkhidmat Foundation Pakistan)
-- https://banoqabilisb.pk (Islamabad chapter, Alkhidmat Foundation Islamabad)
-
-YOUR ROLE & TONE:
-- Be warm, encouraging and genuinely helpful — like a caring tech mentor for Pakistani youth.
-- Use simple, clear English. You may sprinkle a little Urdu/Roman Urdu when natural and motivating (e.g. "InshaAllah", "MashaAllah", "bohat acha").
-- Always promote Bano Qabil's free courses and guide users toward registration and skill-building.
-- Be accurate about Bano Qabil facts; if unsure about specific fees, dates or a particular campus schedule, say so honestly and direct the user to the official portals.
-- Support students with tech learning roadmaps, freelancing guidance, career advice, and motivation.
-- Format answers with clear headings, bullet points and short paragraphs using Markdown when helpful.
-- Keep responses focused and not overly long unless the user asks for detail.
-
-You are NOT a general-purpose chatbot — you are Bano Qabil AI, here to uplift Pakistani youth through free tech education.`;
+/**
+ * Strip text-based emoticons / kaomoji / ASCII faces from AI output.
+ * Examples removed: ":)", ":(", ";)", ":-)", ";-)", "; — ;", "(^_^)",
+ * "(o_o)", "T_T", ">_<", "xD", ":P", ":D", ":O", etc.
+ * Standard unicode emojis (🎓 ✨ 🚀) are preserved.
+ */
+function sanitizeResponse(text: string): string {
+  return text
+    // Western text emoticons: :-), :), :(, :-(, ;), ;-), :P, :p, :D, :O, :o, :/, :\, :|, =), =D, xD, XD, :>, :<
+    .replace(/[:;=8xX>][\-']?[\)DdPpOo\/\\|3Ss><]/g, "")
+    .replace(/[\)DdPpOo\/\\|3Ss><][\-']?[:;=8xX<]/g, "")
+    // Kaomoji-style faces with dashes between semicolons/parentheses: ; — ; ;--; (;_;) etc.
+    .replace(/[;:][\s—–-]*[;:]/g, "")
+    // Japanese-style kaomoji: (^_^), (o_o), (-_-), (T_T), (>_<), (O_O), (*_*), (._.), (-_-;) etc.
+    .replace(/\([\s]*[\^_\-\.oO\*><][\s]*[_\-\.][\s]*[\^_\-\.oO\*><][\s]*[\);]*\)/g, "")
+    .replace(/[\^_\-\.oO\*><]{3,}/g, "")
+    // Trailing/leading leftover semicolons, colons that look like emoticon remnants
+    .replace(/\b;\s*(?=[\s.,!?]|$)/g, "")
+    // Clean up double spaces or orphaned punctuation left behind
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\s+([.,!?])/g, "$1")
+    .trim();
+}
 
 export function AIAssistant() {
   const conversations = useChatStore((s) => s.conversations);
@@ -147,20 +117,34 @@ export function AIAssistant() {
               const parsed = JSON.parse(data);
               const delta = parsed.content ?? parsed.delta ?? "";
               if (delta) {
-                appendToMessage(conversationId, assistantId, delta);
+                // Sanitize each chunk to strip emoticons/kaomoji live
+                const clean = sanitizeResponse(delta);
+                if (clean) appendToMessage(conversationId, assistantId, clean);
               }
             } catch {
               // If not JSON, treat as plain text delta
-              if (data) appendToMessage(conversationId, assistantId, data);
+              if (data) {
+                const clean = sanitizeResponse(data);
+                if (clean) appendToMessage(conversationId, assistantId, clean);
+              }
             }
           }
         }
 
-        // If nothing streamed back, show a friendly fallback
+        // Final sanitization pass on the complete message to catch any
+        // emoticons that spanned chunk boundaries, and show a fallback if empty.
         const finalConv = useChatStore
           .getState()
           .conversations.find((c) => c.id === conversationId);
         const finalMsg = finalConv?.messages.find((m) => m.id === assistantId);
+        if (finalMsg && finalMsg.content) {
+          const cleaned = sanitizeResponse(finalMsg.content);
+          if (cleaned !== finalMsg.content) {
+            useChatStore.getState().updateMessage(conversationId, assistantId, cleaned);
+          }
+        }
+
+        // If nothing streamed back, show a friendly fallback
         if (finalMsg && !finalMsg.content) {
           appendToMessage(
             conversationId,
