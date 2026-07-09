@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, \"My Profile\" heading exists. 2) Yes, purple avatar with \"SA\" initials + camera button. 3) Yes, \"Display name\" field filled with \"Sana Ahmed\". 4) Yes, \"Save profile\" button. 5) Yes, \"Email address\" section with email field + password note (no explicit password field shown, but note implies it's required). 6) No, \"Security\" section not visible (only email update). 7) Yes, layout is clean/professional. 8) Minor: \"Security\" section missing; email update lacks explicit password field (only note).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783559909,
+  "id": "2026070909182328cb52765b734779",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026070909182328cb52765b734779",
+  "usage": {
+    "completion_tokens": 137,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1848,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 1985
+  }
+}

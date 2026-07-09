@@ -23,6 +23,7 @@ import { useAuthStore } from "@/lib/auth-store";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
+import { ProfileModal } from "./profile-modal";
 import {
   Tooltip,
   TooltipContent,
@@ -80,6 +81,7 @@ export function Header() {
   const [query, setQuery] = useState("");
   const [notifRead, setNotifRead] = useState<Record<string, boolean>>({});
   const [signingOut, setSigningOut] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
   const displayName = authUser?.displayName || "BQ Student";
   const displayEmail = authUser?.email || "";
@@ -406,27 +408,9 @@ export function Header() {
               </div>
             </div>
             <DropdownMenuSeparator />
-            <DropdownMenuItem
-              onClick={() =>
-                toast({
-                  title: "Profile",
-                  description: `Signed in as ${displayEmail || "BQ Student"}.`,
-                })
-              }
-            >
+            <DropdownMenuItem onClick={() => setProfileOpen(true)}>
               <UserRound className="w-4 h-4 mr-2" />
               My profile
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() =>
-                toast({
-                  title: "Enrolled courses",
-                  description: "You can track your Bano Qabil courses here soon.",
-                })
-              }
-            >
-              <GraduationCap className="w-4 h-4 mr-2" />
-              My courses
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -444,6 +428,8 @@ export function Header() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      <ProfileModal open={profileOpen} onOpenChange={setProfileOpen} />
     </header>
   );
 }
