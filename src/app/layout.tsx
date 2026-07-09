@@ -30,7 +30,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Alkhidmat Bano Qabil" }],
   icons: {
-    icon: "/banoqabil-ai.svg",
+    icon: "/banoqabil-logo.png",
+    apple: "/banoqabil-logo.png",
   },
   openGraph: {
     title: "Bano Qabil AI — Your Tech Learning Assistant",

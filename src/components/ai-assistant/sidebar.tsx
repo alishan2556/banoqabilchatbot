@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useChatStore } from "@/lib/chat-store";
 import { cn } from "@/lib/utils";
-import { BQAvatar } from "./bq-avatar";
+import { Logo } from "./logo";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -88,7 +88,7 @@ export function Sidebar() {
           <Plus className="w-5 h-5" />
         </button>
         <div className="mt-auto">
-          <BQAvatar size={36} pulse={false} />
+          <Logo size={40} tile withAiBadge />
         </div>
       </aside>
     );
@@ -98,7 +98,7 @@ export function Sidebar() {
     <aside className="hidden md:flex w-[280px] shrink-0 flex-col bg-sidebar border-r border-sidebar-border">
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-4 h-16 border-b border-sidebar-border">
-        <BQAvatar size={36} pulse={false} />
+        <Logo size={38} tile withAiBadge />
         <div className="flex-1 min-w-0">
           <p className="text-[15px] font-bold leading-tight text-sidebar-foreground">
             Bano Qabil <span className="text-primary">AI</span>

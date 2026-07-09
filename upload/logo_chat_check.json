@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, the green Bano Qabil logo is used as the avatar next to the 'Bano Qabil AI' assistant message (left side).  \n2) Yes, the user message is on the right with a purple 'JA'/user icon.  \n3) Yes, the sidebar logo (Bano Qabil) is still showing top-left.  \n4) Yes, the logo as a small chat avatar looks clean (white circular tile, not stretched).  \n5) No visual issues.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783556571,
+  "id": "20260709082248cb7e039a44f94f12",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709082248cb7e039a44f94f12",
+  "usage": {
+    "completion_tokens": 105,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 2923,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 3028
+  }
+}

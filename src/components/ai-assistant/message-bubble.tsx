@@ -3,7 +3,7 @@
 import { memo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { Copy, Check, RefreshCw, ThumbsUp, ThumbsDown, User } from "lucide-react";
-import { BQAvatar } from "./bq-avatar";
+import { Logo } from "./logo";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { ChatMessage } from "@/lib/chat-types";
@@ -54,7 +54,7 @@ function MessageBubbleBase({
               <User className="w-4 h-4" />
             </div>
           ) : (
-            <BQAvatar size={32} pulse={isGenerating && isLast} />
+            <Logo size={32} tile />
           )}
         </div>
 

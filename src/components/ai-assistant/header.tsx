@@ -20,7 +20,7 @@ import {
 import { useChatStore } from "@/lib/chat-store";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { BQAvatar } from "./bq-avatar";
+import { Logo } from "./logo";
 import {
   Tooltip,
   TooltipContent,
@@ -142,7 +142,7 @@ export function Header() {
 
       {/* Brand (mobile) */}
       <div className="md:hidden flex items-center gap-2">
-        <BQAvatar size={30} pulse={false} />
+        <Logo size={30} tile withAiBadge />
         <span className="font-bold text-sm">
           Bano Qabil <span className="text-primary">AI</span>
         </span>

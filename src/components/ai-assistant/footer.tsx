@@ -1,14 +1,18 @@
 "use client";
 
-import { Heart, Github, Globe } from "lucide-react";
+import { Heart, Globe } from "lucide-react";
+import { Logo } from "./logo";
 
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-card/50 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-4 md:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
-        <p className="flex items-center gap-1.5">
-          © {new Date().getFullYear()} Bano Qabil AI · An initiative of
-          <span className="font-medium text-foreground">Alkhidmat Foundation</span>
+        <p className="flex items-center gap-2">
+          <Logo size={20} />
+          <span className="flex items-center gap-1.5">
+            © {new Date().getFullYear()} Bano Qabil AI · An initiative of
+            <span className="font-medium text-foreground">Alkhidmat Foundation</span>
+          </span>
         </p>
         <div className="flex items-center gap-4">
           <a

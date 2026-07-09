@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, the green Bano Qabil logo is visible in the sidebar header (top-left).  \n2) Yes, a large version of the logo is visible in the center welcome area with an \"AI\" badge.  \n3) Yes, the logo is visible in the footer (bottom-left).  \n4) Yes, the logo has a green crescent + star.  \n5) It looks professional and well-integrated (no clashes).  \n6) No visual issues (not cut off, stretched, or wrong size).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783556543,
+  "id": "20260709082219863a15bb7ed44269",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709082219863a15bb7ed44269",
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1854,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 1965
+  }
+}

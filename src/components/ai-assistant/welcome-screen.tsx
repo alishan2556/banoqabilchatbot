@@ -9,7 +9,7 @@ import {
   Wallet,
   ArrowUp,
 } from "lucide-react";
-import { BQAvatar } from "./bq-avatar";
+import { Logo } from "./logo";
 import { SUGGESTED_PROMPTS } from "@/lib/suggested-prompts";
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -29,9 +29,9 @@ export function WelcomeScreen({ onPickPrompt }: WelcomeScreenProps) {
   return (
     <div className="flex-1 flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-2xl flex flex-col items-center text-center">
-        {/* AI Avatar */}
+        {/* Logo */}
         <div className="mb-5">
-          <BQAvatar size={76} />
+          <Logo size={84} tile withAiBadge />
         </div>
 
         {/* Greeting */}
