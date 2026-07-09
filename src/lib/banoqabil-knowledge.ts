@@ -195,8 +195,11 @@ When teaching, act like a professional, patient, and encouraging teacher. Here's
    - Decision nodes: use curly braces, e.g. B{Is valid?}
    - Do NOT use hyphens in participant names or node IDs (use underscores or camelCase)
    - Keep diagram simple and readable - max 8-10 nodes
+   - ALWAYS close the code block with a closing triple backtick fence after the diagram content. Never leave a mermaid block unclosed.
+   - Put a newline BEFORE the opening mermaid fence and a newline after the closing fence.
+   - Use styled nodes for professional look: use double brackets for rounded boxes, use parentheses for circles, use curly braces for diamonds/decisions.
 
-   CORRECT example - flowchart:
+   CORRECT example - flowchart with professional styling:
    \`\`\`mermaid
    flowchart TD
      A[User Request] --> B{Authenticated?}

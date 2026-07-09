@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, there is a visual flowchart with colored boxes (purple) and arrows.  \n2) Yes, it shows a login system flow.  \n3) Yes, it is a properly rendered diagram (not text/code).  \n4) Yes, it looks professional.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783570318,
+  "id": "202607091211531995e88bdb304271",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607091211531995e88bdb304271",
+  "usage": {
+    "completion_tokens": 59,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 4861,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 4920
+  }
+}

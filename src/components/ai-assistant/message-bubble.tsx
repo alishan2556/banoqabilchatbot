@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useState, type ReactNode } from "react";
+import { memo, useState, useMemo, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import { Copy, Check, RefreshCw, ThumbsUp, ThumbsDown, User } from "lucide-react";
 import { Logo } from "./logo";
@@ -8,6 +8,161 @@ import { MermaidDiagram } from "./mermaid-diagram";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import type { ChatMessage } from "@/lib/chat-types";
+
+/**
+ * Normalize markdown for proper rendering:
+ * 1. Wrap bare mermaid syntax (not in code fences) in proper fences.
+ * 2. Auto-close unclosed mermaid blocks at the first blank line.
+ * 3. Ensure code fences always have a newline before them.
+ * 4. Auto-close any remaining unclosed code fences.
+ */
+function normalizeMarkdown(text: string): string {
+  // FIRST: ensure code fences always have a newline before them so they're
+  // on their own line (AI often writes "text```mermaid" without a newline).
+  let normalized = text.replace(/([^\n])(```)/g, "$1\n$2");
+
+  const lines = normalized.split("\n");
+  const result: string[] = [];
+  let inFence = false;
+  let fenceLang = "";
+  let i = 0;
+
+  while (i < lines.length) {
+    let line = lines[i];
+    let trimmed = line.trim();
+
+    // Fix: AI sometimes puts content on the same line as the closing fence,
+    // e.g. "```## Heading" or "```Some text". Split these into two lines:
+    // "```" (closing fence) + "## Heading" (content).
+    if (trimmed.startsWith("```") && trimmed.length > 3 && !trimmed.substring(3).match(/^\s*$/)) {
+      const afterFence = trimmed.substring(3);
+      // If the part after ``` is a language tag (single word, no spaces), it's
+      // an opening fence - keep it as is. Otherwise it's a closing fence with
+      // trailing content - split it.
+      if (afterFence.includes(" ") || afterFence.startsWith("#") || afterFence.startsWith("-")) {
+        // Split into closing fence + content
+        lines.splice(i, 1, "```", afterFence);
+        line = lines[i];
+        trimmed = line.trim();
+      }
+    }
+
+    // Track code fence state
+    if (trimmed.startsWith("```")) {
+      if (!inFence) {
+        // Only accept opening fences that have a language tag (e.g. ```mermaid,
+        // ```python). A bare ``` when not in a fence is a stray closing fence
+        // from a previous auto-close - skip it.
+        const lang = trimmed.substring(3).trim();
+        if (lang === "") {
+          // Stray closing fence - skip it
+          i++;
+          continue;
+        }
+        inFence = true;
+        fenceLang = lang;
+        result.push(line);
+        i++;
+        continue;
+      } else {
+        // Closing fence
+        inFence = false;
+        fenceLang = "";
+        result.push(line);
+        i++;
+        continue;
+      }
+    }
+
+    // If in a mermaid fence and we hit a blank line, auto-close the fence
+    // (mermaid blocks end at the first blank line)
+    if (inFence && fenceLang === "mermaid" && trimmed === "") {
+      result.push("```");
+      result.push("");
+      inFence = false;
+      fenceLang = "";
+      i++;
+      continue;
+    }
+
+    // If in a mermaid fence and the line doesn't look like mermaid, auto-close
+    if (inFence && fenceLang === "mermaid" && trimmed !== "") {
+      const looksMermaid =
+        /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram|participant|actor|subgraph|end|style|class|direction|[A-Z][A-Za-z0-9]*\s*(\[|\(|\{|-->|->>|-->>|---|\|)|-->|->>|-->>|---)/.test(
+          trimmed
+        ) || trimmed.startsWith("%");
+      if (!looksMermaid) {
+        // Close the mermaid fence before this line
+        result.push("```");
+        result.push("");
+        inFence = false;
+        fenceLang = "";
+        // Don't increment i, reprocess this line
+        continue;
+      }
+    }
+
+    // If not in a fence, check if this line starts a bare mermaid block
+    if (!inFence) {
+      const mermaidStarters = [
+        "flowchart TD",
+        "flowchart LR",
+        "flowchart BT",
+        "flowchart RL",
+        "graph TD",
+        "graph LR",
+        "graph BT",
+        "graph RL",
+        "sequenceDiagram",
+        "classDiagram",
+        "stateDiagram",
+        "erDiagram",
+      ];
+      const isMermaidStart = mermaidStarters.some((s) =>
+        trimmed.startsWith(s)
+      );
+
+      if (isMermaidStart) {
+        // Collect mermaid lines until a blank line or non-mermaid line
+        const mermaidLines: string[] = [trimmed];
+        let j = i + 1;
+        while (j < lines.length) {
+          const mLine = lines[j].trim();
+          if (mLine === "") break;
+          const looksM =
+            /^(flowchart|graph|sequenceDiagram|classDiagram|stateDiagram|erDiagram|participant|actor|subgraph|end|style|class|direction|[A-Z][A-Za-z0-9]*\s*(\[|\(|\{|-->|->>|-->>|---|\|)|-->|->>|-->>|---)/.test(
+              mLine
+            ) || mLine.startsWith("%");
+          if (!looksM) break;
+          mermaidLines.push(lines[j]);
+          j++;
+        }
+        if (mermaidLines.length > 1) {
+          result.push("```mermaid");
+          result.push(...mermaidLines);
+          result.push("```");
+          i = j;
+          continue;
+        }
+      }
+    }
+
+    result.push(line);
+    i++;
+  }
+
+  // Close any still-open fence at the end
+  if (inFence) {
+    result.push("```");
+  }
+
+  normalized = result.join("\n");
+
+  // Ensure code fences have a newline before them (final safety pass).
+  normalized = normalized.replace(/([^\n])(```)/g, "$1\n$2");
+
+  return normalized;
+}
 
 interface MessageBubbleProps {
   message: ChatMessage;
@@ -26,6 +181,12 @@ function MessageBubbleBase({
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState<"up" | "down" | null>(null);
+
+  // Normalize markdown content for proper code fence rendering.
+  const normalizedContent = useMemo(
+    () => (isUser ? message.content : normalizeMarkdown(message.content)),
+    [message.content, isUser]
+  );
 
   const handleCopy = async () => {
     try {
@@ -102,6 +263,19 @@ function MessageBubbleBase({
                       if (lang === "mermaid") {
                         return <MermaidDiagram chart={text} />;
                       }
+                      // Fallback: if the code text looks like mermaid but
+                      // wasn't tagged, render it as a diagram too.
+                      const trimmed = text.trim();
+                      if (
+                        trimmed.startsWith("flowchart") ||
+                        trimmed.startsWith("sequenceDiagram") ||
+                        trimmed.startsWith("graph ") ||
+                        trimmed.startsWith("erDiagram") ||
+                        trimmed.startsWith("classDiagram") ||
+                        trimmed.startsWith("stateDiagram")
+                      ) {
+                        return <MermaidDiagram chart={text} />;
+                      }
                       // Inline code (no language class) -> simple styled span
                       if (!className) {
                         return (
@@ -136,7 +310,7 @@ function MessageBubbleBase({
                     },
                   }}
                 >
-                  {message.content}
+                  {normalizedContent}
                 </ReactMarkdown>
               </div>
             ) : (

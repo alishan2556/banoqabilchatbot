@@ -23,16 +23,18 @@ const BANOQABIL_CONTEXT = BANOQABIL_KNOWLEDGE_BASE;
  * sanitized, so code snippets and Mermaid diagrams are preserved intact.
  */
 function sanitizeResponse(text: string): string {
-  // Ensure code fences always have a newline before them so markdown
-  // parsers recognize them as code blocks (not inline text).
-  let normalized = text.replace(/([^\n])(```)/g, "$1\n$2");
+  // NOTE: Code fence normalization and auto-closing is handled by
+  // normalizeMarkdown() in the MessageBubble component, which runs at
+  // render time and handles mermaid blocks properly. Here we only
+  // sanitize emoticons from prose text (outside code fences).
 
   // Split by fenced code blocks - only sanitize outside code blocks.
-  const parts = normalized.split(/(```[\s\S]*?```)/g);
+  // We use a simple split that handles both closed and unclosed fences.
+  const parts = text.split(/(```[\s\S]*?(?:```|$))/g);
   const sanitized = parts
     .map((part) => {
-      // If this part is a code block, return it unchanged.
-      if (part.startsWith("```") && part.endsWith("```")) {
+      // If this part looks like a code block, return it unchanged.
+      if (part.startsWith("```")) {
         return part;
       }
       // Otherwise, sanitize emoticons from the prose text.
