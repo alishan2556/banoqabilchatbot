@@ -1,10 +1,12 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   GoogleAuthProvider,
   sendPasswordResetEmail,
   updateProfile,
@@ -39,6 +41,34 @@ export function AuthScreen() {
   const [busy, setBusy] = useState<null | "email" | "google" | "reset">(null);
   const [resetSent, setResetSent] = useState(false);
   const { toast } = useToast();
+
+  // Handle the result of a redirect-based Google sign-in (when popup was
+  // blocked and we fell back to signInWithRedirect).
+  useEffect(() => {
+    let cancelled = false;
+    getRedirectResult(auth)
+      .then((result) => {
+        if (cancelled) return;
+        if (result?.user) {
+          toast({
+            title: "Signed in",
+            description: "Welcome to Bano Qabil AI!",
+          });
+        }
+      })
+      .catch((err) => {
+        const code = (err as { code?: string }).code || "";
+        if (code === "auth/popup-closed-by-user") return; // user cancelled
+        toast({
+          title: "Google sign-in failed",
+          description: friendlyAuthError(code),
+          variant: "destructive",
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [toast]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -82,22 +112,40 @@ export function AuthScreen() {
   const handleGoogle = async () => {
     if (busy) return;
     setBusy("google");
+    const provider = new GoogleAuthProvider();
     try {
-      const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
       toast({ title: "Signed in", description: "Welcome to Bano Qabil AI!" });
     } catch (err) {
       const code = (err as { code?: string }).code || "";
-      // popup-blocked / cancelled — fall back to redirect behaviour is not
-      // available here, so just surface a friendly message.
-      toast({
-        title: "Google sign-in failed",
-        description:
-          code === "auth/popup-blocked" || code === "auth/popup-closed-by-user"
-            ? "The popup was blocked. Please allow popups or use email/password."
-            : friendlyAuthError(code),
-        variant: "destructive",
-      });
+      // If the popup was blocked or failed to open, fall back to a full-page
+      // redirect sign-in, which is far more reliable (no popup permissions).
+      if (
+        code === "auth/popup-blocked" ||
+        code === "auth/cancelled-popup-request" ||
+        code === "auth/operation-not-supported-in-this-environment" ||
+        code === "auth/auth/network-request-failed"
+      ) {
+        try {
+          await signInWithRedirect(auth, provider);
+          return; // page will redirect; result handled on return via getRedirectResult
+        } catch {
+          toast({
+            title: "Google sign-in failed",
+            description:
+              "The popup was blocked and redirect sign-in failed. Please allow popups for this site or use email/password.",
+            variant: "destructive",
+          });
+        }
+      } else if (code === "auth/popup-closed-by-user") {
+        // user closed the popup themselves — no need for an error toast
+      } else {
+        toast({
+          title: "Google sign-in failed",
+          description: friendlyAuthError(code),
+          variant: "destructive",
+        });
+      }
     } finally {
       setBusy(null);
     }

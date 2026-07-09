@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Error message text: \"Google sign-in failed\" (title) and \"Something went wrong. Please try again.\" (body)  \n2) Yes, it is a popup/modal (a red-colored alert box overlaying the sign-in form).  \n3) No error code is visible.  \n4) The title says: \"Google sign-in failed\"",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783557679,
+  "id": "20260709084105c6368d557ccc42a5",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709084105c6368d557ccc42a5",
+  "usage": {
+    "completion_tokens": 76,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 368,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 444
+  }
+}
