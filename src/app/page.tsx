@@ -1,5 +1,5 @@
-import { AIAssistant } from "@/components/ai-assistant/ai-assistant";
+import { AuthGate } from "@/components/ai-assistant/auth-gate";
 
 export default function Home() {
-  return <AIAssistant />;
+  return <AuthGate />;
 }

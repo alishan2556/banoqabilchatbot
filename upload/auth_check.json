@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, split layout (branding/value props left, login card right).  \n2) Yes, 'Sign In' (active) and 'Sign Up' tabs.  \n3) Yes, email + password fields.  \n4) Yes, purple 'Sign In' button.  \n5) Yes, 'Continue with Google' button.  \n6) Yes, Bano Qabil logo top-left.  \n7) No visual issues.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783556929,
+  "id": "20260709082846053b0ab7f9984a51",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260709082846053b0ab7f9984a51",
+  "usage": {
+    "completion_tokens": 93,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1323,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 1416
+  }
+}

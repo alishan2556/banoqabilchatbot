@@ -16,8 +16,10 @@ import {
   CalendarClock,
   Award,
   UserRound,
+  Loader2,
 } from "lucide-react";
 import { useChatStore } from "@/lib/chat-store";
+import { useAuthStore } from "@/lib/auth-store";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
@@ -71,10 +73,33 @@ export function Header() {
   const clearAll = useChatStore((s) => s.clearAll);
   const activeConversation = useChatStore((s) => s.activeConversation());
   const setSidebarSearch = useChatStore((s) => s.setSearchQuery);
+  const authUser = useAuthStore((s) => s.user);
+  const signOut = useAuthStore((s) => s.signOut);
   const { toast } = useToast();
 
   const [query, setQuery] = useState("");
   const [notifRead, setNotifRead] = useState<Record<string, boolean>>({});
+  const [signingOut, setSigningOut] = useState(false);
+
+  const displayName = authUser?.displayName || "BQ Student";
+  const displayEmail = authUser?.email || "";
+  const initials = authUser?.initials || "U";
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await signOut();
+      toast({ title: "Signed out", description: "See you soon at Bano Qabil!" });
+    } catch {
+      toast({
+        title: "Sign out failed",
+        description: "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSigningOut(false);
+    }
+  };
 
   const handleShare = async () => {
     const text = activeConversation
@@ -328,35 +353,55 @@ export function Header() {
           <DropdownMenuTrigger asChild>
             <button className="flex items-center gap-2.5 h-10 pl-1 pr-2 rounded-full hover:bg-secondary transition-colors">
               <div className="relative">
-                <div
-                  className="w-9 h-9 rounded-full grid place-items-center text-white text-sm font-semibold shadow-sm"
-                  style={{
-                    background: "linear-gradient(135deg, #8B5CF6, #A855F7)",
-                  }}
-                >
-                  JA
-                </div>
+                {authUser?.photoURL ? (
+                  <img
+                    src={authUser.photoURL}
+                    alt={displayName}
+                    className="w-9 h-9 rounded-full object-cover shadow-sm"
+                  />
+                ) : (
+                  <div
+                    className="w-9 h-9 rounded-full grid place-items-center text-white text-sm font-semibold shadow-sm"
+                    style={{
+                      background: "linear-gradient(135deg, #8B5CF6, #A855F7)",
+                    }}
+                  >
+                    {initials}
+                  </div>
+                )}
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 border-2 border-card" />
               </div>
-              <div className="hidden lg:block text-left leading-tight">
-                <p className="text-sm font-semibold text-foreground">John Abraham</p>
-                <p className="text-[11px] text-muted-foreground">BQ Student</p>
+              <div className="hidden lg:block text-left leading-tight max-w-[140px]">
+                <p className="text-sm font-semibold text-foreground truncate">
+                  {displayName}
+                </p>
+                <p className="text-[11px] text-muted-foreground truncate">
+                  {displayEmail || "BQ Student"}
+                </p>
               </div>
               <ChevronDown className="hidden lg:block w-4 h-4 text-muted-foreground" />
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
             <div className="px-3 py-3 flex items-center gap-3">
-              <div
-                className="w-10 h-10 rounded-full grid place-items-center text-white text-sm font-semibold"
-                style={{ background: "linear-gradient(135deg, #8B5CF6, #A855F7)" }}
-              >
-                JA
-              </div>
+              {authUser?.photoURL ? (
+                <img
+                  src={authUser.photoURL}
+                  alt={displayName}
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+              ) : (
+                <div
+                  className="w-10 h-10 rounded-full grid place-items-center text-white text-sm font-semibold"
+                  style={{ background: "linear-gradient(135deg, #8B5CF6, #A855F7)" }}
+                >
+                  {initials}
+                </div>
+              )}
               <div className="min-w-0">
-                <p className="text-sm font-semibold truncate">John Abraham</p>
+                <p className="text-sm font-semibold truncate">{displayName}</p>
                 <p className="text-xs text-muted-foreground truncate">
-                  john.abraham@email.com
+                  {displayEmail || "Not signed in"}
                 </p>
               </div>
             </div>
@@ -365,7 +410,7 @@ export function Header() {
               onClick={() =>
                 toast({
                   title: "Profile",
-                  description: "Student profile editing is coming soon.",
+                  description: `Signed in as ${displayEmail || "BQ Student"}.`,
                 })
               }
             >
@@ -383,15 +428,17 @@ export function Header() {
               <GraduationCap className="w-4 h-4 mr-2" />
               My courses
             </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuItem
-              onClick={() =>
-                toast({
-                  title: "Signed out (demo)",
-                  description: "This is a demo account — no real session to end.",
-                })
-              }
+              onClick={handleSignOut}
+              disabled={signingOut}
+              className="text-destructive focus:text-destructive"
             >
-              <LogOut className="w-4 h-4 mr-2" />
+              {signingOut ? (
+                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+              ) : (
+                <LogOut className="w-4 h-4 mr-2" />
+              )}
               Sign out
             </DropdownMenuItem>
           </DropdownMenuContent>
