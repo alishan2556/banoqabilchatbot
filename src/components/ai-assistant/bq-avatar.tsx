@@ -9,7 +9,7 @@ interface BQAvatarProps {
 }
 
 /**
- * Bano Qabil AI orb avatar — gradient ring with a glowing core,
+ * Bano Qabil AI orb avatar - gradient ring with a glowing core,
  * matching the violet/lavender theme of the reference UI.
  */
 export function BQAvatar({ size = 60, className, pulse = true }: BQAvatarProps) {

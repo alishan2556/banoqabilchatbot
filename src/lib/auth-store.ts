@@ -83,7 +83,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   signOut: async () => {
     const u = useAuthStore.getState().user;
-    // Guest users have no Firebase session — just clear local state.
+    // Guest users have no Firebase session - just clear local state.
     if (u && u.uid.startsWith("guest-")) {
       set({ user: null });
       return;

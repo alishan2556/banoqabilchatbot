@@ -46,7 +46,7 @@
 :root {
   --radius: 0.75rem;
 
-  /* Bano Qabil AI — Lavender + Violet theme (matches reference UI) */
+  /* Bano Qabil AI - Lavender + Violet theme (matches reference UI) */
   --background: oklch(0.975 0.012 300);
   --foreground: oklch(0.21 0.034 285);
 

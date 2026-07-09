@@ -39,7 +39,7 @@ export function WelcomeScreen({ onPickPrompt }: WelcomeScreenProps) {
           What can I help with?
         </h1>
         <p className="mt-2 text-sm md:text-base text-muted-foreground max-w-md">
-          Your AI guide to Bano Qabil — free IT &amp; AI courses, admissions,
+          Your AI guide to Bano Qabil - free IT &amp; AI courses, admissions,
           campuses and tech careers across Pakistan.
         </p>
 

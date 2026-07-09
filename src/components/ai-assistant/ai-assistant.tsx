@@ -15,18 +15,21 @@ const BANOQABIL_CONTEXT = BANOQABIL_KNOWLEDGE_BASE;
 
 /**
  * Strip text-based emoticons / kaomoji / ASCII faces from AI output.
- * Examples removed: ":)", ":(", ";)", ":-)", ";-)", "; — ;", "(^_^)",
+ * Examples removed: ":)", ":(", ";)", ":-)", ";-)", "; - ;", "(^_^)",
  * "(o_o)", "T_T", ">_<", "xD", ":P", ":D", ":O", etc.
  * Standard unicode emojis (🎓 ✨ 🚀) are preserved.
  */
 function sanitizeResponse(text: string): string {
   return text
+    // Remove em-dash (—) and en-dash (–) symbols entirely, replace with hyphen
+    .replace(/—/g, "-")
+    .replace(/–/g, "-")
     // Western text emoticons: :-), :), :(, :-(, ;), ;-), :P, :p, :D, :O, :o, :/, :\, :|, =), =D, xD, XD, :>, :<
     .replace(/[:;=8xX>][\-']?[\)DdPpOo\/\\|3Ss><]/g, "")
     .replace(/[\)DdPpOo\/\\|3Ss><][\-']?[:;=8xX<]/g, "")
-    // Kaomoji-style faces with dashes between semicolons/parentheses: ; — ; ;--; (;_;) etc.
-    .replace(/[;:][\s—–-]*[;:]/g, "")
-    // Japanese-style kaomoji: (^_^), (o_o), (-_-), (T_T), (>_<), (O_O), (*_*), (._.), (-_-;) etc.
+    // Kaomoji-style faces with dashes between semicolons/parentheses
+    .replace(/[;:][\s-]*[;:]/g, "")
+    // Japanese-style kaomoji: (^_^), (o_o), (-_-), (T_T), (>_<), (O_O), (*_*), (._.), etc.
     .replace(/\([\s]*[\^_\-\.oO\*><][\s]*[_\-\.][\s]*[\^_\-\.oO\*><][\s]*[\);]*\)/g, "")
     .replace(/[\^_\-\.oO\*><]{3,}/g, "")
     // Trailing/leading leftover semicolons, colons that look like emoticon remnants
@@ -34,6 +37,7 @@ function sanitizeResponse(text: string): string {
     // Clean up double spaces or orphaned punctuation left behind
     .replace(/[ \t]{2,}/g, " ")
     .replace(/\s+([.,!?])/g, "$1")
+    .replace(/-\s*-\s*-/g, "-")
     .trim();
 }
 
@@ -116,7 +120,7 @@ export function AIAssistant() {
             try {
               const parsed = JSON.parse(data);
               const delta = parsed.content ?? parsed.delta ?? "";
-              // Append raw chunk WITHOUT per-chunk sanitization —
+              // Append raw chunk WITHOUT per-chunk sanitization -
               // sanitizing per-chunk would strip space-only chunks and
               // merge words. We sanitize the full message at the end.
               if (delta) {
@@ -185,7 +189,7 @@ export function AIAssistant() {
       if (!convId) {
         convId = newConversation();
       }
-      // Compose display content — include attachment names so the AI and the
+      // Compose display content - include attachment names so the AI and the
       // chat history both know what the user shared.
       let content = text;
       if (attachments.length > 0) {

@@ -128,7 +128,7 @@ export function AuthScreen() {
       const currentHost =
         typeof window !== "undefined" ? window.location.hostname : "";
 
-      // Unauthorized domain — the most common issue in preview/sandbox
+      // Unauthorized domain - the most common issue in preview/sandbox
       // environments. Show the exact domain the user must authorize.
       if (code === "auth/unauthorized-domain") {
         setUnauthorizedDomain(currentHost);
@@ -156,7 +156,7 @@ export function AuthScreen() {
           });
         }
       } else if (code === "auth/popup-closed-by-user") {
-        // user closed the popup themselves — no need for an error toast
+        // user closed the popup themselves - no need for an error toast
       } else {
         toast({
           title: "Google sign-in failed",
@@ -239,7 +239,7 @@ export function AuthScreen() {
               </span>
             </h1>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-              Sign in to chat with Bano Qabil AI — get instant help with free
+              Sign in to chat with Bano Qabil AI - get instant help with free
               courses, admissions, campuses, freelancing and tech careers.
             </p>
 
@@ -455,7 +455,7 @@ export function AuthScreen() {
 
                 <p className="text-center text-[11px] text-muted-foreground mt-4 leading-relaxed">
                   By continuing you agree to Bano Qabil&apos;s terms. This is an
-                  educational AI assistant — verify important admission details on
+                  educational AI assistant - verify important admission details on
                   the official portals.
                 </p>
               </div>

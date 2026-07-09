@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Bano Qabil AI — Your Tech Learning Assistant",
+  title: "Bano Qabil AI - Your Tech Learning Assistant",
   description:
-    "Bano Qabil AI Assistant helps Pakistani youth explore free IT & AI courses, registration, campuses, careers and tech learning — powered by Alkhidmat Bano Qabil.",
+    "Bano Qabil AI Assistant helps Pakistani youth explore free IT & AI courses, registration, campuses, careers and tech learning - powered by Alkhidmat Bano Qabil.",
   keywords: [
     "Bano Qabil",
     "AI Assistant",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     apple: "/banoqabil-logo.png",
   },
   openGraph: {
-    title: "Bano Qabil AI — Your Tech Learning Assistant",
+    title: "Bano Qabil AI - Your Tech Learning Assistant",
     description:
       "Explore free IT & AI courses, registration and campuses with the Bano Qabil AI Assistant.",
     siteName: "Bano Qabil AI",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bano Qabil AI — Your Tech Learning Assistant",
+    title: "Bano Qabil AI - Your Tech Learning Assistant",
     description:
       "Explore free IT & AI courses, registration and campuses with the Bano Qabil AI Assistant.",
   },

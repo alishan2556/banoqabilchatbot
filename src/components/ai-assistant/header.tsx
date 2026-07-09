@@ -318,7 +318,7 @@ export function Header() {
                 toast({
                   title: "About Bano Qabil AI",
                   description:
-                    "Free AI assistant for Alkhidmat Bano Qabil — courses, admissions & tech careers.",
+                    "Free AI assistant for Alkhidmat Bano Qabil - courses, admissions & tech careers.",
                 })
               }
             >
