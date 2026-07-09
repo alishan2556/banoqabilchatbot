@@ -10,11 +10,9 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
-import { useAuthStore } from "@/lib/auth-store";
-import { Logo } from "./logo";
 import { useToast } from "@/hooks/use-toast";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Logo } from "./logo";
 import {
   Mail,
   Lock,
@@ -41,15 +39,6 @@ export function AuthScreen() {
   const [busy, setBusy] = useState<null | "email" | "google" | "reset">(null);
   const [resetSent, setResetSent] = useState(false);
   const { toast } = useToast();
-  const signInAsGuest = useAuthStore((s) => s.signInAsGuest);
-
-  const handleGuest = () => {
-    signInAsGuest();
-    toast({
-      title: "Exploring as guest",
-      description: "You can try Bano Qabil AI now. Sign up anytime to save your chats.",
-    });
-  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -391,20 +380,6 @@ export function AuthScreen() {
                   )}
                   Continue with Google
                 </button>
-
-                <div className="flex items-center gap-3 my-1">
-                  <div className="flex-1 h-px bg-border" />
-                </div>
-
-                <Button
-                  type="button"
-                  variant="ghost"
-                  onClick={handleGuest}
-                  disabled={busy !== null}
-                  className="w-full h-11 rounded-xl text-foreground font-semibold text-sm hover:bg-secondary disabled:opacity-60"
-                >
-                  Explore as guest
-                </Button>
 
                 <p className="text-center text-[11px] text-muted-foreground mt-4 leading-relaxed">
                   By continuing you agree to Bano Qabil&apos;s terms. This is an

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, UI shows sidebar, \"What can I help with?\", and input box.  \n2) Yes, logged-in user \"Sana Ahmed\" (email visible) top-right.  \n3) Yes, Bano Qabil logo visible.  \n4) No issues.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783557513,
+  "id": "202607090838306115552e1347459d",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607090838306115552e1347459d",
+  "usage": {
+    "completion_tokens": 60,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1791,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 1851
+  }
+}
