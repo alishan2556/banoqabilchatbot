@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "The screenshot shows a **login screen** for \"Bano Qabil AI\". It includes a \"Sign In\" form with fields for email and password, a \"Sign Up\" option, and a \"Continue with Google\" button. The page also promotes the platform as a free AI guide to Pakistan’s IT & AI program, with branding and a \"Welcome back\" message.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783558607,
+  "id": "202607090856443a9efdb0581341dc",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607090856443a9efdb0581341dc",
+  "usage": {
+    "completion_tokens": 77,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1002,
+    "prompt_tokens_details": {
+      "cached_tokens": 5
+    },
+    "total_tokens": 1079
+  }
+}

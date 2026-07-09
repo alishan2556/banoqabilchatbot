@@ -28,6 +28,10 @@ import {
   GraduationCap,
   MapPin,
   Award,
+  AlertTriangle,
+  Copy,
+  Check,
+  ExternalLink,
 } from "lucide-react";
 
 type Mode = "login" | "signup";
@@ -40,6 +44,9 @@ export function AuthScreen() {
   const [showPwd, setShowPwd] = useState(false);
   const [busy, setBusy] = useState<null | "email" | "google" | "reset">(null);
   const [resetSent, setResetSent] = useState(false);
+  const [unauthorizedDomain, setUnauthorizedDomain] = useState<string | null>(
+    null
+  );
   const { toast } = useToast();
 
   // Handle the result of a redirect-based Google sign-in (when popup was
@@ -118,13 +125,24 @@ export function AuthScreen() {
       toast({ title: "Signed in", description: "Welcome to Bano Qabil AI!" });
     } catch (err) {
       const code = (err as { code?: string }).code || "";
+      const currentHost =
+        typeof window !== "undefined" ? window.location.hostname : "";
+
+      // Unauthorized domain — the most common issue in preview/sandbox
+      // environments. Show the exact domain the user must authorize.
+      if (code === "auth/unauthorized-domain") {
+        setUnauthorizedDomain(currentHost);
+        setBusy(null);
+        return;
+      }
+
       // If the popup was blocked or failed to open, fall back to a full-page
       // redirect sign-in, which is far more reliable (no popup permissions).
       if (
         code === "auth/popup-blocked" ||
         code === "auth/cancelled-popup-request" ||
         code === "auth/operation-not-supported-in-this-environment" ||
-        code === "auth/auth/network-request-failed"
+        code === "auth/network-request-failed"
       ) {
         try {
           await signInWithRedirect(auth, provider);
@@ -263,6 +281,12 @@ export function AuthScreen() {
         {/* Right: auth card */}
         <div className="flex items-center justify-center px-4 py-8 sm:px-8">
           <div className="w-full max-w-md">
+            {unauthorizedDomain && (
+              <UnauthorizedDomainBanner
+                domain={unauthorizedDomain}
+                onClose={() => setUnauthorizedDomain(null)}
+              />
+            )}
             <div className="bg-card rounded-2xl border border-border shadow-xl overflow-hidden">
               {/* Tabs */}
               <div className="grid grid-cols-2 p-1.5 m-3 mb-0 rounded-xl bg-secondary/60">
@@ -528,7 +552,91 @@ function friendlyAuthError(code: string): string {
         "Email/Password sign-in is not enabled for this Firebase project yet. " +
         "Open Firebase Console → Authentication → Sign-in method → enable Email/Password (and Google) to allow logins."
       );
+    case "auth/unauthorized-domain":
+      return (
+        "This domain is not authorized for Google sign-in. Add it to " +
+        "Firebase Console → Authentication → Settings → Authorized domains."
+      );
     default:
       return "Something went wrong. Please try again.";
   }
+}
+
+function UnauthorizedDomainBanner({
+  domain,
+  onClose,
+}: {
+  domain: string;
+  onClose: () => void;
+}) {
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(domain);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      /* ignore */
+    }
+  };
+  return (
+    <div className="mb-3 rounded-xl border border-amber-300/60 bg-amber-50 p-4 shadow-sm">
+      <div className="flex items-start gap-2.5">
+        <span className="grid place-items-center w-8 h-8 rounded-lg bg-amber-400/20 text-amber-600 shrink-0">
+          <AlertTriangle className="w-[18px] h-[18px]" />
+        </span>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-semibold text-amber-900">
+            Authorize this domain for Google sign-in
+          </p>
+          <p className="text-xs text-amber-800/90 mt-1 leading-relaxed">
+            Firebase blocked Google sign-in because{" "}
+            <code className="px-1 py-0.5 rounded bg-amber-100 font-mono text-[11px] break-all">
+              {domain}
+            </code>{" "}
+            isn&apos;t in the authorized list. Add it once and Google login
+            will work everywhere.
+          </p>
+          <ol className="mt-2 text-xs text-amber-800/90 space-y-0.5 list-decimal list-inside">
+            <li>Open Firebase Console → Authentication → Settings</li>
+            <li>Click <strong>Authorized domains</strong></li>
+            <li>
+              Click <strong>Add domain</strong> and paste the hostname below
+            </li>
+          </ol>
+          <div className="mt-2.5 flex items-center gap-2">
+            <code className="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 font-mono text-xs text-amber-900 break-all">
+              {domain}
+            </code>
+            <button
+              onClick={handleCopy}
+              className="shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 transition-colors"
+            >
+              {copied ? (
+                <Check className="w-3.5 h-3.5" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+              {copied ? "Copied" : "Copy"}
+            </button>
+          </div>
+          <a
+            href="https://console.firebase.google.com/project/banoqabil-234f7/authentication/settings/authorizeddomains"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-amber-700 hover:text-amber-900 hover:underline"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            Open Firebase Authorized domains
+          </a>
+          <button
+            onClick={onClose}
+            className="mt-2 block text-[11px] text-amber-700/70 hover:text-amber-900 underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }
