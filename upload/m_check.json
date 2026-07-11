@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, the layout is responsive and not broken. All elements are properly aligned and fit within the 390px mobile view without overflow or misalignment.  \n2) Yes, there is a hamburger menu button (three horizontal lines) in the top-left corner.  \n3) Yes, the logo (\"Bano Qabil AI\") is visible in the top-left, with \"Bano Qabil\" as the brand name and \"AI\" as the subtitle.  \n4) Yes, both \"New Chat\" (plus icon) and \"Share\" (share icon) buttons are visible in the top navigation bar.  \n5) Yes, the greeting \"What can I help with?\" is visible at the top of the chat interface.  \n6) Yes, the input box (purple \"Bano Qabil ke courses batao\" button) is usable and properly styled.  \n7) No, there are no overflow or broken elements; all content is contained within the viewport, and text formatting (e.g., bullet points, bold text) is intact.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783730372,
+  "id": "20260711083929dc67dd5edce44b6d",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "20260711083929dc67dd5edce44b6d",
+  "usage": {
+    "completion_tokens": 219,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 525,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 744
+  }
+}
