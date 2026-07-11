@@ -17,6 +17,14 @@ import {
   Award,
   UserRound,
   Loader2,
+  HelpCircle,
+  Phone,
+  Calendar,
+  Briefcase,
+  Images,
+  Globe,
+  MapPin,
+  ExternalLink,
 } from "lucide-react";
 import { useChatStore } from "@/lib/chat-store";
 import { useAuthStore } from "@/lib/auth-store";
@@ -308,11 +316,12 @@ export function Header() {
               <Settings className="w-[18px] h-[18px]" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-60">
+          <DropdownMenuContent align="end" className="w-64 max-h-[70vh] overflow-y-auto bq-scroll">
             <DropdownMenuLabel className="text-xs text-muted-foreground">
-              Settings
+              Quick Links
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
+            {/* App info */}
             <DropdownMenuItem
               onClick={() =>
                 toast({
@@ -323,12 +332,12 @@ export function Header() {
               }
             >
               <Info className="w-4 h-4 mr-2" />
-              About
+              About this app
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() =>
                 toast({
-                  title: "Help",
+                  title: "How to use",
                   description:
                     "Pick a suggested prompt or type your question. Press Enter to send.",
                 })
@@ -337,6 +346,142 @@ export function Header() {
               <Lightbulb className="w-4 h-4 mr-2" />
               How to use
             </DropdownMenuItem>
+
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="text-xs text-muted-foreground">
+              Bano Qabil Website
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+
+            {/* Website links - open in new tab */}
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/courses"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <GraduationCap className="w-4 h-4 mr-2" />
+                All Courses
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/campuses"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <MapPin className="w-4 h-4 mr-2" />
+                Find a Campus
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/events"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Calendar className="w-4 h-4 mr-2" />
+                Events
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/careers"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Briefcase className="w-4 h-4 mr-2" />
+                Careers
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/gallery"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Images className="w-4 h-4 mr-2" />
+                Gallery
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/faq"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <HelpCircle className="w-4 h-4 mr-2" />
+                FAQ
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org/contact-us"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                Contact Us
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="text-xs text-muted-foreground">
+              Official Portals
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                banoqabil.org
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabil.pk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                banoqabil.pk
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <a
+                href="https://banoqabilisb.pk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cursor-pointer"
+              >
+                <Globe className="w-4 h-4 mr-2" />
+                banoqabilisb.pk
+                <ExternalLink className="w-3 h-3 ml-auto text-muted-foreground" />
+              </a>
+            </DropdownMenuItem>
+
             <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={handleClearAll}

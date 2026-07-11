@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "To answer each question based on the screenshot:  \n\n1. **Multiple sections with labels like 'Quick Links', 'Bano Qabil Website', 'Official Portals'?**  \n   Yes. The dropdown menu clearly shows sections labeled *“Quick Links”*, *“Bano Qabil Website”*, and *“Official Portals”*.    \n\n2. **Links like 'All Courses', 'Find a Campus', 'Events', 'Careers', 'Gallery', 'FAQ', 'Contact Us'?**  \n   Yes. Under the *“Bano Qabil Website”* section, these links are visible: *“All Courses”*, *“Find a Campus”*, *“Events”*, *“Careers”*, *“Gallery”*, *“FAQ”*, and *“Contact Us”*.  \n\n3. **Official portal links (banoqabil.org, banoqabil.pk, banoqabilisb.pk)?**  \n   The screenshot shows the *“Official Portals”* section, but the specific URLs (e.g., `banoqabil.org`, `banoqabil.pk`, `banoqabilisb.pk`) are not visible in the provided image. Thus, this cannot be confirmed from the screenshot.  \n\n4. **Is there 'Clear all chats' at the bottom?**  \n   No. The dropdown menu does not show a *“Clear all chats”* option at the bottom.  \n\n5. **Does each link have an external link icon?**  \n   Yes. Links under *“Bano Qabil Website”* (e.g., *“All Courses”*, *“Find a Campus”*) have external link icons (small arrows pointing outward) next to them.  \n\n6. **Is the layout clean and professional?**  \n   Yes. The dropdown menu has a clean, organized structure with clear section labels, consistent spacing, and a professional design.  \n\n\n### Summary of Answers:  \n1. Yes  \n2. Yes  \n3. Cannot confirm (URLs not visible)  \n4. No  \n5. Yes  \n6. Yes",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783730807,
+  "id": "2026071108463632e02ac129f34396",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026071108463632e02ac129f34396",
+  "usage": {
+    "completion_tokens": 433,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1114,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 1547
+  }
+}
