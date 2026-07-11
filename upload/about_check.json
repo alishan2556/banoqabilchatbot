@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, Bano Qabil logo at top. 2) Yes, description of Bano Qabil AI. 3) No, impact stats not visible. 4) No, \"What This Assistant Does\" section not present. 5) Yes, official portal links (banoqabil.org, banoqabil.pk) visible. 6) No, leadership info not visible. 7) Yes, looks professional and complete.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783731104,
+  "id": "202607110851419601c552c49f439d",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "202607110851419601c552c49f439d",
+  "usage": {
+    "completion_tokens": 96,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1835,
+    "prompt_tokens_details": {
+      "cached_tokens": 4
+    },
+    "total_tokens": 1931
+  }
+}

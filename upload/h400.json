@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, there is an 'Input Toolbar Features' section (implied by the listed items: New Chat, Attach File, Add Image, Voice Input).  \n2) Yes, it lists New Chat, Attach File, Add Image, Voice Input with descriptions.  \n3) Yes, there is a 'Diagrams & Visual Learning' section.  \n\nSections seen: Input Toolbar Features (New Chat, Attach File, Add Image, Voice Input), Diagrams & Visual Learning.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783731211,
+  "id": "2026071108531825808ea220964bc0",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026071108531825808ea220964bc0",
+  "usage": {
+    "completion_tokens": 100,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1048,
+    "prompt_tokens_details": {
+      "cached_tokens": 6
+    },
+    "total_tokens": 1148
+  }
+}

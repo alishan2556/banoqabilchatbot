@@ -32,6 +32,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import { ProfileModal } from "./profile-modal";
+import { InfoModal } from "./info-modal";
 import {
   Tooltip,
   TooltipContent,
@@ -90,6 +91,7 @@ export function Header() {
   const [notifRead, setNotifRead] = useState<Record<string, boolean>>({});
   const [signingOut, setSigningOut] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [infoModal, setInfoModal] = useState<null | "about" | "howto">(null);
 
   const displayName = authUser?.displayName || "BQ Student";
   const displayEmail = authUser?.email || "";
@@ -322,27 +324,11 @@ export function Header() {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             {/* App info */}
-            <DropdownMenuItem
-              onClick={() =>
-                toast({
-                  title: "About Bano Qabil AI",
-                  description:
-                    "Free AI assistant for Alkhidmat Bano Qabil - courses, admissions & tech careers.",
-                })
-              }
-            >
+            <DropdownMenuItem onClick={() => setInfoModal("about")}>
               <Info className="w-4 h-4 mr-2" />
               About this app
             </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() =>
-                toast({
-                  title: "How to use",
-                  description:
-                    "Pick a suggested prompt or type your question. Press Enter to send.",
-                })
-              }
-            >
+            <DropdownMenuItem onClick={() => setInfoModal("howto")}>
               <Lightbulb className="w-4 h-4 mr-2" />
               How to use
             </DropdownMenuItem>
@@ -575,6 +561,11 @@ export function Header() {
       </div>
 
       <ProfileModal open={profileOpen} onOpenChange={setProfileOpen} />
+      <InfoModal
+        open={infoModal !== null}
+        onOpenChange={(v) => setInfoModal(v ? infoModal : null)}
+        type={infoModal || "about"}
+      />
     </header>
   );
 }

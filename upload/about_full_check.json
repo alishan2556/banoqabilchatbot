@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Yes, there is a Bano Qabil logo (purple star icon) next to \"About Bano Qabil AI\" in the modal header.  \n2) Yes, description text: \"Learn about Pakistan's largest free IT & AI training program and your AI assistant.\"  \n3) No, impact stats (1.5M+, 175, 100K+, 65) are not visible in this modal.  \n4) No, \"What This Assistant Does\" section with features (Course Information, Admission Guidance, etc.) is not visible in this modal.  \n5) Yes, official portal links: \"banoqabil.pk\" (Karachi chapter - 29 professional courses) and \"banoqabilisb.pk\" (Islamabad chapter - Alkhidmat Foundation Islamabad).  \n6) Yes, leadership:  \n   - Patron-in-Chief: Hafiz Naeem ur Rehman  \n   - Chairman: Mr. Naveed Ali Baig  \n7) Yes, Urdu tagline at bottom: \"بنیں اپنا دنیا\" - Create your own world  \n\nAdditional visible elements:  \n- \"LEADERSHIP\" section header  \n- \"Alkhidmat Foundation Pakistan Initiative\" text (below leadership)  \n- \"Close\" button (bottom right of modal)",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1783731131,
+  "id": "2026071108520405d856509cd040c2",
+  "model": "glm-4.6v",
+  "object": "chat.completion",
+  "request_id": "2026071108520405d856509cd040c2",
+  "usage": {
+    "completion_tokens": 276,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 1835,
+    "prompt_tokens_details": {
+      "cached_tokens": 7
+    },
+    "total_tokens": 2111
+  }
+}
